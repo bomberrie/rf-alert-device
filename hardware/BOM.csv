@@ -1,0 +1,104 @@
+Designator,Quantity,Value / Description,Package / Footprint,Manufacturer,MPN,Subsystem,Notes
+J1,1,SMA Female Edge-Launch 50 Ohm RF Connector (1.6mm PCB),SMA_EdgeLaunch_1.6mm,TE Connectivity,5-1814400-1,RF Front-End,"Center pin at (0.0, 27.5) mm; flange flush X=0.0"
+J2,1,USB 2.0 Type-C 16-Pin SMD Receptacle,USB_C_Receptacle_GCT_USB4105,GCT,USB4105-GF-A,Power / USB,"Center at (85.0, 15.0) mm; 5.1k CC1/CC2 pull-downs"
+J3,1,2-Pin R/A Automotive Locking Power Header 3.0mm Pitch,Molex_Micro-Fit_3.0_43650-0200,Molex,43650-0200,Power / Auto,"Center at (85.0, 38.0) mm; Pin1=+12V_IN, Pin2=GND"
+J4,1,4-Pin 2.54mm SWD Debug Header (3V3 SWDIO SWCLK GND) - DNP,PinHeader_1x04_P2.54mm_Vertical,Samtec,TSW-104-07-G-S,MCU / Debug,Test pads / optional programming header on L4
+DISP1,1,0.96in 128x64 I2C OLED Module (SSD1306) 4-Pin 2.54mm Header,OLED_0.96_I2C_4Pin,Generic / Solomon Systech,SSD1306_096_I2C_MOD,HMI,"Active window (52.0, 26.0) mm; header at Y=38.5, X=48.2..55.8"
+BZ1,1,12mm Passive Piezo Sounder Transducer 4kHz (Driven @ 2.7kHz),Buzzer_12mm_PS1240P02BT,TDK,PS1240P02BT,HMI,"Center at (20.0, 20.0) mm; Dia 12.2mm, H=6.5mm <= 9.5mm"
+SW1,1,6x6mm SMD Tactile Switch Vertical Actuator,SW_SPST_B3FS-1000P_6x6mm,Omron,B3FS-1000P,HMI,"Center at (76.0, 27.5) mm; mute / sensitivity button"
+D1,1,Addressable RGB LED SK6812-MINI-E (Top-View Light-Pipe),LED_SK6812_MINI_3535,Opsco Optoelectronics,SK6812-MINI-E,HMI,"Bar LED 1 at (16.00, 48.00) mm"
+D2,1,Addressable RGB LED SK6812-MINI-E (Top-View Light-Pipe),LED_SK6812_MINI_3535,Opsco Optoelectronics,SK6812-MINI-E,HMI,"Bar LED 2 at (23.57, 48.00) mm"
+D3,1,Addressable RGB LED SK6812-MINI-E (Top-View Light-Pipe),LED_SK6812_MINI_3535,Opsco Optoelectronics,SK6812-MINI-E,HMI,"Bar LED 3 at (31.14, 48.00) mm"
+D4,1,Addressable RGB LED SK6812-MINI-E (Top-View Light-Pipe),LED_SK6812_MINI_3535,Opsco Optoelectronics,SK6812-MINI-E,HMI,"Bar LED 4 at (38.71, 48.00) mm"
+D5,1,Addressable RGB LED SK6812-MINI-E (Top-View Light-Pipe),LED_SK6812_MINI_3535,Opsco Optoelectronics,SK6812-MINI-E,HMI,"Bar LED 5 at (46.29, 48.00) mm"
+D6,1,Addressable RGB LED SK6812-MINI-E (Top-View Light-Pipe),LED_SK6812_MINI_3535,Opsco Optoelectronics,SK6812-MINI-E,HMI,"Bar LED 6 at (53.86, 48.00) mm"
+D7,1,Addressable RGB LED SK6812-MINI-E (Top-View Light-Pipe),LED_SK6812_MINI_3535,Opsco Optoelectronics,SK6812-MINI-E,HMI,"Bar LED 7 at (61.43, 48.00) mm"
+D8,1,Addressable RGB LED SK6812-MINI-E (Top-View Light-Pipe),LED_SK6812_MINI_3535,Opsco Optoelectronics,SK6812-MINI-E,HMI,"Bar LED 8 at (69.00, 48.00) mm"
+D9,1,Green Status Heartbeat LED 570nm,LED_0603_1608Metric,Lite-On,LTST-C190KGKT,HMI,Driven by PB11 via 470 Ohm resistor
+D10,1,Bi-directional Ultra-Low-Cap RF ESD Diode 0.2pF +/-25kV,TSLP-2-20_1.0x0.6mm,Infineon,ESD112B102ELE6327XTMA1,RF Front-End,Shunt ESD protection at SMA J1 input
+D11,1,3000W Automotive Load-Dump TVS Diode 26V Vrwm 42.1V Clamp,DO-214AB_SMC,Littelfuse,SMDJ26A,Power / Auto,"ISO 7637-2 transient suppression; AEC-Q101 alt: TPSMD26A (-40..+150C)"
+D12,1,12V 250mW Zener Diode (P-FET Gate Clamp),SOT-23,Nexperia,BZX84-C12_215,Power / Auto,Protects Q4 VGS during automotive load-dump transients
+D13,1,3.3V 250mW Zener Diode (VIN_12V_SENSE ADC Clamp),SOT-23,Nexperia,BZX84-C3V3_215,Power / Auto,Clamps PA2 ADC1_IN3 input below 3.3V
+F1,1,1.5A 33V Resettable PPTC Polyfuse,Fuse_1812_4532Metric,Littelfuse,1812L150/33DR,Power / Auto,Series automotive input overcurrent protection (-40..+85C)
+FL1,1,382.5 MHz 5 MHz BW TETRA SAW Bandpass Filter (SAW1),SAW_3.8x3.8mm_6Pin,Anatech Electronics,AM382S838,RF Front-End,"VERIFY STOCK & PINOUT AT ORDER TIME; alt Tai-Saw/TDK 382.5 MHz SAW"
+FL2,1,382.5 MHz 5 MHz BW TETRA SAW Bandpass Filter (SAW2),SAW_3.8x3.8mm_6Pin,Anatech Electronics,AM382S838,RF Front-End,"VERIFY STOCK & PINOUT AT ORDER TIME; inter-stage >=50dB DL rejection"
+FL3,1,DC-400 MHz LTCC Harmonic Low-Pass Filter 50 Ohm,FV1206_3216Metric,Mini-Circuits,LFCN-400+,RF Front-End,Suppresses LNA2 harmonics & >70dB LTE/ESN out-of-band rejection
+U1,1,Low-NF High-IP3 E-pHEMT MMIC LNA (+18.8dB, 0.85dB NF @ 382MHz),SOT-343_SC-70-4,Mini-Circuits,PSA4-5043+,RF Front-End,"LNA1 powered from +3.3V_ANA via Q1/Q2 bias switch; -40..+85C"
+U2,1,Low-NF High-IP3 E-pHEMT MMIC LNA (+18.8dB, 0.85dB NF @ 382MHz),SOT-343_SC-70-4,Mini-Circuits,PSA4-5043+,RF Front-End,"LNA2 gain stage powered from +3.3V_ANA via Q1/Q2 bias switch"
+U3,1,1 MHz - 8 GHz 70 dB Demodulating Log Detector,LFCSP-16_4x4mm_EP,Analog Devices,AD8318ACPZ-R7,RF Front-End,"Requires 4.5-5.5V (+5.0V_RF Pi-filtered rail); ENBL from PB10 (-40..+85C)"
+U4,1,Sub-GHz High-Performance RF Transceiver (RX-Only RSSI Scanner - Optional),VQFN-32_5x5mm_EP,Texas Instruments,CC1120RHBR,RF Front-End,"TX PA pin unconnected/terminated; RX_FIFO ignored; RSSI register scan only"
+U5,1,Low-Noise Rail-to-Rail Op-Amp 5.5 MHz (4.5 kHz Sallen-Key Buffer),SOT-23-5,Texas Instruments,OPA376AIDBVR,Analog / ADC,"Powered by +3.0V_VREF; -40..+125C industrial/auto temp"
+U6,1,ARM Cortex-M4F 170 MHz MCU 128KB Flash 32KB SRAM (Zero Radio),LQFP-48_7x7mm_P0.5mm,STMicroelectronics,STM32G431CBT6,MCU,"Frozen primary MCU; -40..+85C (suffix 6)"
+U7,1,Single Bus Buffer Gate 3-State 3.3V->5V Level Shifter (AHCT),TSSOP-5_SC-70-5,Nexperia,74AHCT1G125GW_125,HMI,"Shifts PA8 3.3V TIM1_CH1 to 5.0V SK6812 DIN; Vih >= 2.0V"
+U8,1,USB 2.0 Full-Speed ESD Protection Diode Array,SOT-23-6,STMicroelectronics,USBLC6-2SC6,Power / USB,ESD protection on USB D+/D- and VBUS
+U9,1,65V 2A 400kHz Synchronous Buck Converter (12V->5.10V),HSOIC-8_3.9x4.9mm_EP,Texas Instruments,LMR36520ADDAR,Power / Auto,"Survives 42V clamped load dump; AEC-Q100 alt: LMR36520AQDDARQ1 (-40..+125C)"
+U10,1,Dual 2.5A 40mOhm Ideal Diode Power MUX (5.1V Buck OR 5V USB),SOT-583_2.1x1.6mm,Texas Instruments,LM66200DRLR,Power / Auto,Automatic highest-rail OR-ing into +5.0V_SYS
+U11,1,400mA Low-Dropout Linear Regulator 3.3V Fixed,SOT-23-5,Texas Instruments,TPS73633DBVR,Power / Digital,"Generates +3.3V_DIG from +5.0V_SYS; -40..+125C"
+U12,1,300mA Ultra-Low-Noise (7uVrms) High-PSRR (95dB) 3.3V RF LDO,SOT-23-5,Texas Instruments,TPS7A2033PDBVR,Power / RF,"Generates +3.3V_ANA for LNA1/LNA2/CC1120/VDDA; -40..+125C"
+U13,1,3.000V 0.2% Precision Shunt/Series Voltage Reference,SOT-23-3,Texas Instruments,REF3030AIDBZR,Analog / ADC,"Generates +3.0V_VREF for STM32 VREF+ and OPA376"
+Q1,1,P-Channel MOSFET -20V -3.5A (RF LNA High-Side Bias Switch),SOT-23,Diodes Incorporated,DMP2045U-7,RF Front-End,Switches +3.3V_ANA to LNA1/LNA2 bias chokes
+Q2,1,N-Channel MOSFET 60V 115mA (LNA_EN Gate Driver),SOT-23,onsemi,2N7002LT1G,RF Front-End,Driven by PB2 (RF_LNA_EN) active-high to pull Q1 gate low
+Q3,1,N-Channel MOSFET 60V 115mA (Piezo Buzzer Low-Side Driver),SOT-23,onsemi,2N7002LT1G,HMI,Driven by PB14 (BUZZER_PWM @ 2.7 kHz)
+Q4,1,P-Channel MOSFET -40V -30A Automotive Reverse-Polarity FET,TO-252_DPAK,Infineon,IPD50P04P4L-11,Power / Auto,"AEC-Q101 qualified (-55..+175C); low Rdson 11 mOhm"
+Y1,1,24.000 MHz +/-10ppm 10pF Crystal (STM32 HSE),Crystal_SMD_3225-4Pin_3.2x2.5mm,Abracon,ABM8G-24.000MHZ-10-D1Y-T,MCU,HSE PLL clock for 170 MHz SYSCLK + 48 MHz USB FS (-40..+85C)
+Y2,1,32.000 MHz +/-10ppm 10pF Crystal (CC1120 XOSC - Optional),Crystal_SMD_3225-4Pin_3.2x2.5mm,Abracon,ABM8-32.000MHZ-10-D1G-T,RF Front-End,Reference clock for optional CC1120 RSSI scanner
+SH1,1,RF Shield Can 32.0x15.0x3.5mm (8x S1711-46R Clips + Folded Can),Shield_RF_32x15mm_Clips,Harwin / Wurth,S1711-46R + WE-SHC-321535,RF Front-End,"Fits frozen X=3..35, Y=28..43 zone; see BMI-S-203 note in HARDWARE_DESIGN.md"
+L1,1,22 uH 2.0A Shielded Power Inductor (Input Automotive EMI Filter),Inductor_SMD_6.0x6.0mm,Wurth Elektronik,744771122,Power / Auto,Pre-buck differential EMI suppression (-40..+125C)
+L2,1,15 uH 3.5A Shielded Power Inductor (Buck LMR36520),Inductor_SMD_6.5x7.1mm,Wurth Elektronik,74437346150,Power / Auto,Main 400 kHz buck inductor (-40..+125C)
+L3,1,390 nH High-Q RF Bias Choke Inductor 0603 (LNA1 Drain Bias),L_0603_1608Metric,Murata,LQW18ANR39G00D,RF Front-End,"SRF > 900 MHz; high impedance at 382.5 MHz"
+L4,1,390 nH High-Q RF Bias Choke Inductor 0603 (LNA2 Drain Bias),L_0603_1608Metric,Murata,LQW18ANR39G00D,RF Front-End,"SRF > 900 MHz; high impedance at 382.5 MHz"
+L5,1,22 nH High-Q RF Inductor 0402 (CC1120 Balun Match),L_0402_1005Metric,Murata,LQW15AN22NG00D,RF Front-End,Differential match into CC1120 RF_P/RF_N @ 382.5 MHz
+L6,1,22 nH High-Q RF Inductor 0402 (CC1120 Balun Match),L_0402_1005Metric,Murata,LQW15AN22NG00D,RF Front-End,Differential match into CC1120 RF_P/RF_N @ 382.5 MHz
+FB1,1,600 Ohm @ 100MHz Ferrite Bead 2A (+5.0V_RF AD8318 Pi-Filter),L_0603_1608Metric,Murata,BLM18HE601SN1D,Power / RF,Isolates AD8318 +5.0V_RF from LED/Buck switching noise
+FB2,1,600 Ohm @ 100MHz Ferrite Bead 500mA (STM32 VDDA Filter),L_0603_1608Metric,Murata,BLM18AG601SN1D,MCU,Filters +3.3V_ANA into STM32 VDDA pin 20
+FB3,1,600 Ohm @ 100MHz Ferrite Bead 2A (+5V_USB VBUS Filter),L_0603_1608Metric,Murata,BLM18HE601SN1D,Power / USB,Suppresses USB host high-frequency noise on J2 VBUS
+R1,1,5.1 kOhm 1% 0603 (USB-C CC1 Pull-Down),R_0603_1608Metric,Yageo,RC0603FR-075K1L,Power / USB,Mandatory USB-C Sink 5V advertisement on CC1
+R2,1,5.1 kOhm 1% 0603 (USB-C CC2 Pull-Down),R_0603_1608Metric,Yageo,RC0603FR-075K1L,Power / USB,Mandatory USB-C Sink 5V advertisement on CC2
+R3,1,22 Ohm 1% 0603 (USB_DM Series),R_0603_1608Metric,Yageo,RC0603FR-0722RL,MCU,USB FS impedance matching on PA11
+R4,1,22 Ohm 1% 0603 (USB_DP Series),R_0603_1608Metric,Yageo,RC0603FR-0722RL,MCU,USB FS impedance matching on PA12
+R5,1,100 kOhm 1% 0603 (VIN_12V_SENSE Top Divider),R_0603_1608Metric,Yageo,RC0603FR-07100KL,Power / Auto,11:1 divider mapping 0-33V -> 0-3.0V on PA2
+R6,1,10 kOhm 1% 0603 (VIN_12V_SENSE Bottom Divider),R_0603_1608Metric,Yageo,RC0603FR-0710KL,Power / Auto,11:1 divider bottom leg to GND
+R7,1,100 kOhm 1% 0603 (Buck Feedback Top R_FBT -> 5.10V),R_0603_1608Metric,Yageo,RC0603FR-07100KL,Power / Auto,Sets LMR36520 output to +5.10V (Vfb=1.00V -> R_FBB=24.3k)
+R8,1,24.3 kOhm 1% 0603 (Buck Feedback Bottom R_FBB),R_0603_1608Metric,Yageo,RC0603FR-0724K3L,Power / Auto,Sets Vout = 1.0*(1 + 100k/24.3k) = 5.115V
+R9,1,100 kOhm 1% 0603 (Q4 Reverse-Polarity Gate Bias),R_0603_1608Metric,Yageo,RC0603FR-07100KL,Power / Auto,Pulls Q4 gate to GND during normal positive polarity
+R10,1,11.0 kOhm 1% 0603 (Sallen-Key Video LPF R1),R_0603_1608Metric,Yageo,RC0603FR-0711KL,Analog / ADC,4.50 kHz Butterworth anti-aliasing filter (Q=0.731)
+R11,1,11.0 kOhm 1% 0603 (Sallen-Key Video LPF R2),R_0603_1608Metric,Yageo,RC0603FR-0711KL,Analog / ADC,4.50 kHz Butterworth anti-aliasing filter
+R12,1,100 Ohm 1% 0603 (ADC1_IN1 Kickback Filter),R_0603_1608Metric,Yageo,RC0603FR-07100RL,Analog / ADC,Series isolation into STM32 PA0 ADC1_IN1
+R13,1,4.7 kOhm 1% 0603 (I2C1 OLED_SCL Pull-Up),R_0603_1608Metric,Yageo,RC0603FR-074K7L,HMI,Pull-up to +3.3V_DIG on PB6
+R14,1,4.7 kOhm 1% 0603 (I2C1 OLED_SDA Pull-Up),R_0603_1608Metric,Yageo,RC0603FR-074K7L,HMI,Pull-up to +3.3V_DIG on PB7
+R15,1,10 kOhm 1% 0603 (SW1 Mute/Sens Pull-Up),R_0603_1608Metric,Yageo,RC0603FR-0710KL,HMI,Pull-up to +3.3V_DIG on PC13
+R16,1,470 Ohm 1% 0603 (STAT_LED_GRN Current Limit),R_0603_1608Metric,Yageo,RC0603FR-07470RL,HMI,Limits D9 current to ~2.5 mA from PB11
+R17,1,330 Ohm 1% 0603 (SK6812 DIN Series Damping),R_0603_1608Metric,Yageo,RC0603FR-07330RL,HMI,Between 74AHCT1G125 output and D1 DIN
+R18,1,100 Ohm 1% 0603 (Q3 Piezo Gate Series),R_0603_1608Metric,Yageo,RC0603FR-07100RL,HMI,Gate resistor on PB14 -> Q3
+R19,1,10 kOhm 1% 0603 (Q3 Piezo Gate Pull-Down),R_0603_1608Metric,Yageo,RC0603FR-0710KL,HMI,Keeps Q3 off during MCU reset
+R20,1,1.0 kOhm 1% 0603 (Piezo Parallel Damping Resistor),R_0603_1608Metric,Yageo,RC0603FR-071KL,HMI,Discharges piezo capacitance across BZ1 per contract
+R21,1,10 kOhm 1% 0603 (BOOT0 Pull-Down),R_0603_1608Metric,Yageo,RC0603FR-0710KL,MCU,Pulls PB8/BOOT0 low for normal Flash boot
+R22,1,10 kOhm 1% 0603 (NRST Pull-Up),R_0603_1608Metric,Yageo,RC0603FR-0710KL,MCU,External pull-up on NRST
+R23,1,10 kOhm 1% 0603 (RF_LNA_EN Pull-Down),R_0603_1608Metric,Yageo,RC0603FR-0710KL,RF Front-End,Ensures LNA bias off during MCU reset (PB2)
+R24,1,10 kOhm 1% 0603 (Q1 P-FET Gate Pull-Up),R_0603_1608Metric,Yageo,RC0603FR-0710KL,RF Front-End,Pulls Q1 gate to +3.3V_ANA when Q2 is off
+R25,1,10 kOhm 1% 0603 (RF_DET_EN Pull-Down),R_0603_1608Metric,Yageo,RC0603FR-0710KL,RF Front-End,Ensures AD8318 ENBL low during MCU reset (PB10)
+R26,1,10 kOhm 1% 0603 (CC1120_CS_N Pull-Up),R_0603_1608Metric,Yageo,RC0603FR-0710KL,RF Front-End,Pull-up on PA4 SPI CS
+R27,1,10 kOhm 1% 0603 (CC1120_RESET_N Pull-Up),R_0603_1608Metric,Yageo,RC0603FR-0710KL,RF Front-End,Pull-up on PB1 reset
+R28,1,56 kOhm 1% 0402 (CC1120 R_BIAS),R_0402_1005Metric,Yageo,RC0402FR-0756KL,RF Front-End,Precision bias resistor for CC1120
+R29,1,6.19 Ohm 1% 0402 (1dB RF Pad Shunt 1 / 50 Ohm),R_0402_1005Metric,Vishay,FC0402E6R19BST1,RF Front-End,Pi attenuator series resistor after LFCN-400+
+R30,2,866 Ohm 1% 0402 (1dB RF Pad Shunt Arms),R_0402_1005Metric,Vishay,FC0402E8660BST1,RF Front-End,Two shunt arms of 1dB 50-Ohm Pi pad
+R31,1,69.8 Ohm 1% 0402 (-10dB Tap Series Arm to CC1120),R_0402_1005Metric,Vishay,FC0402E69R8BST1,RF Front-End,Minimal loading resistive tap after SAW2
+R32,1,78.7 Ohm 1% 0402 (-10dB Tap Shunt Arm),R_0402_1005Metric,Vishay,FC0402E78R7BST1,RF Front-End,Matches -10dB tap to 50 Ohm CC1120 balun
+R33,1,49.9 Ohm 1% 0402 (AD8318 INHI 50-Ohm Termination),R_0402_1005Metric,Vishay,FC0402E49R9BST1,RF Front-End,Broadband 50-Ohm match at AD8318 INHI
+R34,1,49.9 Ohm 1% 0402 (CC1120 PA Termination),R_0402_1005Metric,Vishay,FC0402E49R9BST1,RF Front-End,Dummy 50-Ohm termination / DNP on CC1120 TX/PA compliance rule
+R35,2,10 kOhm 1% 0603 (VREF_DIAG 1.50V Mid-Rail Divider),R_0603_1608Metric,Yageo,RC0603FR-0710KL,Analog / ADC,Divides +3.0V_VREF to 1.500V for PA3 diagnostic check
+C1,2,10 uF 50V X7R 1210 (Automotive Buck Input Bulk),C_1210_3225Metric,Murata,GCM32ER71H106KA55L,Power / Auto,AEC-Q200 rated input capacitors for LMR36520
+C2,2,100 nF 50V X7R 0603 (Automotive Buck Input HF Bypass),C_0603_1608Metric,Murata,GCM188R71H104KA57D,Power / Auto,AEC-Q200 high-frequency bypass at U9 VIN
+C3,1,100 nF 25V X7R 0603 (Buck Bootstrap CBOOT),C_0603_1608Metric,Murata,GRM188R71E104KA01D,Power / Auto,Bootstrap capacitor for LMR36520
+C4,2,22 uF 10V X7R 1206 (Buck 5.1V Output Bulk),C_1206_3216Metric,Murata,GRM31CR71A226KE15L,Power / Auto,Low-ESR output capacitors for +5.10V_BUCK
+C5,4,10 uF 10V X7R 0805 (LDOs & +5.0V_SYS Bulk),C_0805_2012Metric,Murata,GRM21BR71A106KE51L,Power / Auto,Decoupling for +5.0V_SYS, +3.3V_DIG, +3.3V_ANA, +5.0V_RF
+C6,12,100 nF 16V X7R 0603 (MCU/HMI/LDO Bypass),C_0603_1608Metric,Murata,GRM188R71C104KA01D,MCU / HMI,Standard decoupling across VDD, LEDs, OLED, SW1, NRST, REF3030
+C7,2,18 pF 50V C0G 0402 (24 MHz HSE Crystal Load Caps),C_0402_1005Metric,Murata,GRM1555C1H180JA01D,MCU,C_L = 10 pF matched with ~1 pF stray capacitance
+C8,2,18 pF 50V C0G 0402 (32 MHz CC1120 Crystal Load Caps),C_0402_1005Metric,Murata,GRM1555C1H180JA01D,RF Front-End,C_L = 10 pF for Y2
+C9,5,100 pF 50V C0G 0402 (RF DC-Blocking Caps),C_0402_1005Metric,Murata,GRM1555C1H101JA01D,RF Front-End,RF coupling @ 382.5 MHz (X_C = 4.16 Ohm)
+C10,4,1.0 nF 50V C0G 0402 (RF Rail Bypass & AD8318 CLPF/INLO),C_0402_1005Metric,Murata,GRM1555C1H102JA01D,RF Front-End,Low-inductance RF bypass at LNA1/LNA2 chokes & AD8318
+C11,1,2.2 nF 50V C0G 0603 (Sallen-Key Shunt Cap C1),C_0603_1608Metric,Murata,GRM1885C1H222JA01D,Analog / ADC,4.50 kHz video filter shunt cap
+C12,1,4.7 nF 50V C0G 0603 (Sallen-Key Feedback Cap C2),C_0603_1608Metric,Murata,GRM1885C1H472JA01D,Analog / ADC,4.50 kHz video filter feedback cap
+C13,1,1.0 nF 50V C0G 0603 (ADC1_IN1 Kickback Cap),C_0603_1608Metric,Murata,GRM1885C1H102JA01D,Analog / ADC,Charge-bucket capacitor at STM32 PA0
+C14,2,1.0 uF 10V X7R 0603 (STM32 VREF+ & VCAP/VDDA),C_0603_1608Metric,Murata,GRM188R71A105KA61D,MCU,Local bulk decoupling at VDDA and VREF+
+MH1,4,M2.5 Mounting Hole (2.7mm Drill / 5.5mm GND Pad),MountingHole_2.7mm_M2.5_Pad,Mechanical,N/A,Mechanical,"Placed at (4,4), (81,4), (4,51), (81,51) mm"
