@@ -1,0 +1,8 @@
+# TODO
+
+- **Wire schematic & finish the PCB layout:** `U6` (`STM32G431CBT6`) pin numbers in `hardware/kicad/rf_alert_device.kicad_sch` now match ST datasheet `DS12589`, but the schematic still uses label-only placement without wire segments and `hardware/kicad/floorplan_wip/rf_alert_device.kicad_pcb` only has the 85x55 mm outline, 4-layer stackup, RF GCPW spine, via fences, and major mechanical footprints. Wire the schematic (or swap to stock multi-unit `MCU_ST_STM32G4:STM32G431CBTx`), import the full netlist, place all passives, fix the minor `F.Cu` GND zone overlap with `BZ1`'s courtyard, route `L1/L3/L4`, and run ERC/DRC.
+- **Check SAW filter stock:** Verify distributor availability, exact 6-pin padout, and `390 MHz` skirt roll-off for `Anatech AM382S838` (or drop in a stocked `382.5 MHz` 5 MHz-BW alternative like Tai-Saw / Golledge and update matching).
+- **Port firmware HAL stubs:** `firmware/main.c` only has host test stubs for clock/PLL, `TIM2`->`ADC1` DMA, `TIM1` WS2812 DMA, `TIM15` buzzer PWM, `I2C1` SSD1306, and USB CDC. Fill those in with STM32CubeG4 HAL/LL code and test on target hardware.
+- **Thermal parts check:** `STM32G431CBT6` (`-40..+85 C`), `AD8318`, and `PSA4-5043+` run close to their upper spec on a hot UK dashboard in direct sun. Consider `STM32G431CBT3` (`125 C`), AEC-Q100 `LMR36520AQDDARQ1`, and `TPSMD26A` for the actual build.
+- **VNA bench calibration:** Reconcile the `0.8 dB` gain delta between `RF_LINK_BUDGET.py` (`+30.90 dB`) and the DSP constant (`+31.7 dB`) once the first RF front-end is measured on a VNA.
+- **Clean up `enclosure.scad`:** `bottom_shell_clean()` unions standoffs twice; harmless in OpenSCAD CSG, tidy up next pass.
