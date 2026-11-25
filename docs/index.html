@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UK 380-385 MHz RF Proximity Alert | Technical Build Guide</title>
+  <style>
+    :root {
+      --bg: #101214;
+      --surface: #171a1e;
+      --surface-raised: #1e2228;
+      --rule: #2a2f37;
+      --rule-strong: #3a414c;
+      --ink: #eceae4;
+      --ink-secondary: #b4b2aa;
+      --ink-muted: #8a8981;
+      --accent: #e5a038;
+      --accent-soft: rgba(229, 160, 56, 0.10);
+      --accent-border: rgba(229, 160, 56, 0.40);
+      --alert: #e06352;
+      --alert-soft: rgba(224, 99, 82, 0.09);
+      --alert-border: rgba(224, 99, 82, 0.42);
+      --ok: #68b882;
+      --mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--rule-strong) var(--bg);
+      scrollbar-width: thin;
+    }
+
+    ::selection {
+      background: rgba(229, 160, 56, 0.28);
+      color: #fff;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top masthead band */
+    .masthead {
+      border-bottom: 1px solid var(--rule);
+      background: var(--surface);
+    }
+
+    .masthead-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .top-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.15rem;
+      font-size: 0.875rem;
+    }
+
+    .top-links a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+
+    .top-links a:hover {
+      color: var(--accent);
+    }
+
+    .tag-pill {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      padding: 0.18rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    /* Two-column reading shell: sticky TOC rail + 68ch reading column */
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 5rem;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .rail {
+      position: sticky;
+      top: 1.75rem;
+      font-size: 0.86rem;
+    }
+
+    .rail-title {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin: 0 0 0.75rem;
+    }
+
+    .rail ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-left: 1px solid var(--rule);
+    }
+
+    .rail li {
+      margin: 0;
+    }
+
+    .rail a {
+      display: block;
+      padding: 0.32rem 0 0.32rem 0.9rem;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      line-height: 1.35;
+      transition: color 120ms ease;
+    }
+
+    .rail a:hover {
+      color: var(--ink);
+    }
+
+    .rail-meta {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .rail-meta a {
+      color: var(--ink-secondary);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .rail-meta a:hover {
+      color: var(--accent);
+    }
+
+    /* Reading column */
+    article {
+      max-width: 72ch;
+      min-width: 0;
+    }
+
+    .doc-header {
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      color: #f6f4ef;
+      text-wrap: balance;
+    }
+
+    .lead {
+      margin: 0;
+      font-size: 1.06rem;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      text-wrap: pretty;
+    }
+
+    h2 {
+      margin: 3.4rem 0 1rem;
+      padding-top: 0.25rem;
+      font-size: 1.38rem;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: #f6f4ef;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.45rem;
+      text-wrap: balance;
+      scroll-margin-top: 1.5rem;
+    }
+
+    h3 {
+      margin: 1.85rem 0 0.55rem;
+      font-size: 1.04rem;
+      line-height: 1.35;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    p {
+      margin: 0 0 1rem;
+      text-wrap: pretty;
+    }
+
+    article a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+      text-decoration-thickness: 1px;
+    }
+
+    article a:hover {
+      color: #f4be6b;
+    }
+
+    ul, ol {
+      margin: 0.4rem 0 1.25rem;
+      padding-left: 1.35rem;
+    }
+
+    li {
+      margin-bottom: 0.48rem;
+      text-wrap: pretty;
+    }
+
+    /* Full-border notices (no side-tab bar) */
+    .notice {
+      margin: 1.5rem 0;
+      padding: 0.95rem 1.1rem;
+      border-radius: 6px;
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    .notice-head {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .notice.amber {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #e9e3d5;
+    }
+
+    .notice.amber .notice-head { color: var(--accent); }
+
+    .notice.alert {
+      background: var(--alert-soft);
+      border: 1px solid var(--alert-border);
+      color: #ecd8d5;
+    }
+
+    .notice.alert .notice-head { color: var(--alert); }
+
+    /* Media & figures */
+    .figure-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0 1.75rem;
+    }
+
+    figure {
+      margin: 1.4rem 0 1.75rem;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 0.65rem;
+    }
+
+    .figure-pair figure {
+      margin: 0;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+
+    figcaption {
+      margin-top: 0.55rem;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    /* Code & blocks */
+    code, pre {
+      font-family: var(--mono);
+      font-size: 0.86em;
+    }
+
+    code {
+      background: var(--surface-raised);
+      border: 1px solid var(--rule);
+      padding: 0.1rem 0.32rem;
+      border-radius: 4px;
+      color: #f3efe6;
+    }
+
+    pre {
+      margin: 0.9rem 0 1.4rem;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 0.95rem 1.1rem;
+      overflow-x: auto;
+      line-height: 1.5;
+      color: #e6e3db;
+    }
+
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.86rem;
+    }
+
+    /* Technical specification tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0 1.6rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+      font-size: 0.89rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    th {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      background: var(--surface);
+    }
+
+    /* Compact key-spec strip */
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      background: var(--surface);
+      margin: 1.4rem 0 1.6rem;
+    }
+
+    .spec-cell {
+      padding: 0.75rem 0.9rem;
+      border-right: 1px solid var(--rule);
+    }
+
+    .spec-cell:last-child { border-right: none; }
+
+    .spec-k {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .spec-v {
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 920px) {
+      .shell {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding-top: 1.5rem;
+      }
+      .rail {
+        position: static;
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        padding: 0.9rem 1rem;
+      }
+      .rail ol {
+        border-left: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 1rem;
+      }
+      .rail a {
+        padding: 0.15rem 0;
+      }
+      .rail-meta {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .figure-pair {
+        grid-template-columns: 1fr;
+      }
+      .spec-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .spec-cell:nth-child(2) { border-right: none; }
+      .spec-cell:nth-child(1), .spec-cell:nth-child(2) {
+        border-bottom: 1px solid var(--rule);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>rf-alert-device</span>
+    </a>
+    <div class="top-links">
+      <span class="tag-pill">v0.1.0-alpha</span>
+      <a href="https://github.com/bomberrie/rf-alert-device">Source</a>
+      <a href="https://github.com/bomberrie/rf-alert-device/releases">Releases</a>
+      <a href="https://github.com/bomberrie/rf-alert-device/blob/main/hardware/BOM.csv">BOM.csv</a>
+      <a href="https://github.com/bomberrie/rf-alert-device/blob/main/TODO.md">TODO.md</a>
+    </div>
+  </div>
+</header>
+
+<div class="shell" id="top">
+  <aside class="rail" aria-label="Document contents">
+    <p class="rail-title">Contents</p>
+    <ol>
+      <li><a href="#overview">Overview &amp; RF Principle</a></li>
+      <li><a href="#rf-chain">RF Front-End &amp; PCB</a></li>
+      <li><a href="#power">Automotive Power &amp; Pinout</a></li>
+      <li><a href="#dsp">TDMA Envelope DSP</a></li>
+      <li><a href="#tools">Tools &amp; Soldering</a></li>
+      <li><a href="#build">Build &amp; Bring-Up</a></li>
+      <li><a href="#enclosure">3D Print &amp; Install</a></li>
+      <li><a href="#todo">Pre-Fab TODOs</a></li>
+    </ol>
+    <div class="rail-meta">
+      Target band: 380-385 MHz<br>
+      MCU: STM32G431CBT6<br>
+      Board: 85 x 55 mm 4L FR4<br>
+      License: <a href="https://github.com/bomberrie/rf-alert-device/blob/main/LICENSE">MIT</a>
+    </div>
+  </aside>
+
+  <article>
+    <div class="doc-header">
+      <h1>UK 380-385 MHz RF Proximity Alert</h1>
+      <p class="lead">Hardware, enclosure, DSP simulation, and firmware documentation for a passive in-car RF detector that alerts drivers to nearby UK Airwave TETRA emergency-vehicle uplinks and DMO transmissions. Measures RF envelope power and TDMA slot timing only; no demodulation, no TETRA decoding, and no transmit hardware.</p>
+    </div>
+
+    <div class="notice amber">
+      <div class="notice-head">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M8 2.2 14.3 13.2H1.7L8 2.2Z"/>
+          <path d="M8 6.2v3.3"/>
+          <circle cx="8" cy="11.4" r="0.6" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>Prototype status (pre-fab)</span>
+      </div>
+      Python RF/DSP simulation, C11 DSP + alert state machine, link-budget script, and watertight enclosure STLs all build and pass tests. The KiCad schematic is drafted and the PCB is a mechanical floorplan + RF spine: schematic wires, netlist import, full copper routing, and STM32CubeG4 HAL hookup in <code>firmware/main.c</code> are still pending before ordering boards.
+    </div>
+
+    <div class="spec-strip">
+      <div class="spec-cell">
+        <div class="spec-k">Passband</div>
+        <div class="spec-v">380-385 MHz</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-k">DL Rejection</div>
+        <div class="spec-v">56.3 dB</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-k">Target MDS</div>
+        <div class="spec-v">-95.0 dBm</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-k">ADC Rate</div>
+        <div class="spec-v">20.000 kHz</div>
+      </div>
+    </div>
+
+    <div class="figure-pair">
+      <figure>
+        <img src="images/cad_enclosure_iso.png" alt="Assembled enclosure front view showing SMA port, LED bar, OLED bezel, and piezo slots">
+        <figcaption>91 x 61 x 23.5 mm ASA/ABS shell: SMA left port, OLED bezel, 8-LED crosstalk baffles, and piezo grille.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/cad_enclosure_rear.png" alt="Assembled enclosure rear view showing USB-C and Molex 12V cutouts">
+        <figcaption>Rear/right I/O face: USB-C for bench telemetry/DFU and 2-pin Molex Micro-Fit 3.0 for 12V/24V vehicle power.</figcaption>
+      </figure>
+    </div>
+
+    <h2 id="overview">Overview &amp; RF Principle</h2>
+    <p>UK Airwave TETRA splits its UHF spectrum across a 10 MHz duplex offset. Fixed network base stations transmit continuously on 390-395 MHz, whereas emergency-vehicle mobile sets, handheld radios, and Direct Mode Operation (DMO) repeaters transmit on 380-385 MHz. Steep filtering ahead of the first LNA is essential so distant fixed masts on 390-395 MHz do not swamp the detector.</p>
+    <p>Within 380-385 MHz, TETRA terminals transmit 4-slot TDMA bursts (14.167 ms active slot inside a 56.67 ms frame, repeating at 17.647 Hz). Even idle registration or DMO beacons produce this 17.647 Hz envelope modulation, separating nearby vehicles from continuous commercial PMR carriers and broadband ignition noise.</p>
+    <p><strong>ESN transition caveat:</strong> UK emergency services are migrating from Airwave TETRA onto the 4G/5G LTE Emergency Services Network (ESN on commercial Band 20 at 800 MHz, Band 3 at 1800 MHz, and Band 1 at 2100 MHz), with dual-running slated through late 2029. Passive envelope detection works on Airwave because 380-385 MHz is dedicated to public-safety uplinks; it cannot distinguish an ESN emergency vehicle on shared cellular LTE from civilian phones without subscriber inspection, which this project does not do.</p>
+
+    <h2 id="rf-chain">RF Front-End &amp; PCB Hardware</h2>
+    <p>Putting a SAW filter directly behind the input ESD diode prevents nearby 390-395 MHz towers and 800/1800/2100 MHz cellular signals from intermodulating in LNA1. An optional -10 dB resistive tap after SAW2 feeds a CC1120 for 25 kHz narrowband RSSI scanning, with its TX PA physically terminated into 49.9 ohm.</p>
+
+    <pre><code>J1 (50 ohm SMA) -&gt; ESD112 + 100 pF DC Block -&gt; SAW1 (AM382S838) -&gt; LNA1 (PSA4-5043+) -&gt; SAW2 (AM382S838)
+  ├─&gt; [-10 dB tap: 69.8R / 78.7R] -&gt; Optional CC1120 RX-only RSSI (TX terminated in 49.9R)
+  └─&gt; LNA2 (PSA4-5043+) -&gt; LFCN-400+ LPF + 1 dB Pad -&gt; AD8318 Log Detector -&gt; OPA376 4.5 kHz LPF -&gt; STM32 PA0</code></pre>
+
+    <figure>
+      <img src="images/system_block_diagram.png" alt="System architecture block diagram showing RF chain, 12V/24V power rails, and STM32G431 DSP">
+      <figcaption>Full system block diagram: shielded 380-385 MHz RF front-end, automotive power tree, and STM32G431 DSP/HMI pipeline.</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Stage / Metric</th><th>Part / Value</th><th>Link-Budget Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Input &amp; ESD protection</td><td><code>ESD112B102</code> + 100 pF C0G</td><td>-0.30 dB loss, 0.2 pF shunt, +/-25 kV IEC 61000-4-2</td></tr>
+          <tr><td>Dual pre-select SAW filters</td><td>2x Anatech <code>AM382S838</code> (382.5 MHz, 5 MHz BW)</td><td>-2.50 dB each; 56.3 dB rejection at 390-395 MHz</td></tr>
+          <tr><td>Dual low-noise amplifiers</td><td>2x Mini-Circuits <code>PSA4-5043+</code> @ 3.3 V</td><td>+18.80 dB gain each, 0.85 dB NF, +32.5 dBm OIP3 (33 mA ea)</td></tr>
+          <tr><td>Harmonic LPF &amp; match pad</td><td>Mini-Circuits <code>LFCN-400+</code> + 1 dB Pi pad</td><td>-1.40 dB; suppresses 2f0/3f0 spurs and &gt; 125 dB theoretical LTE OOB</td></tr>
+          <tr><td>Cascade totals</td><td>SMA to <code>AD8318</code> input</td><td>+30.90 dB gain, 3.70 dB Friis NF, -72.41 dBm noise floor at detector</td></tr>
+          <tr><td>Sensitivity (MDS)</td><td>6 dB SNR + TDMA integration</td><td>-95.0 dBm at SMA (2.078 V / 2836 counts on 12-bit ADC)</td></tr>
+          <tr><td>Log detector &amp; video LPF</td><td><code>AD8318</code> + <code>OPA376</code> Sallen-Key (11k, 2.2n, 4.7n)</td><td>-24.5 mV/dB negative slope, fc = 4499.5 Hz, Q = 0.731</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="figure-pair">
+      <figure>
+        <img src="images/pcb_3d_iso.png" alt="KiCad 3D raytraced PCB floorplan top view">
+        <figcaption>Top (L1): 50-ohm GCPW RF spine, via fence, Harwin shield clips, 8x SK6812-MINI LED bar, and 24x14 mm OLED keepout.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/pcb_3d_rf_detail.png" alt="KiCad 3D close-up of the 380-385 MHz RF front-end and via fence">
+        <figcaption>RF spine detail: FL1 SAW1 -&gt; U1 LNA1 -&gt; FL2 SAW2 -&gt; U2 LNA2 -&gt; FL3 LPF -&gt; U3 AD8318 + U4 CC1120 tap inside SH1.</figcaption>
+      </figure>
+    </div>
+
+    <div class="figure-pair">
+      <figure>
+        <img src="images/pcb_3d_bottom.png" alt="KiCad 3D raytraced PCB bottom view">
+        <figcaption>Bottom (L4): STM32G431CBT6 (U6), 24 MHz HSE (Y1), OPA376 (U5), 65V buck (U9), LDOs (U10..U13), and SWD header (J4).</figcaption>
+      </figure>
+      <figure>
+        <img src="images/pcb_layout.png" alt="KiCad 2D PCB copper and silkscreen layout">
+        <figcaption>2D floorplan (F.Cu red, B.Cu blue, F.Silkscreen cream). Non-RF passives and MCU traces still need routing in KiCad.</figcaption>
+      </figure>
+    </div>
+
+    <h3>4-layer PCB stackup &amp; EMI isolation</h3>
+    <ul>
+      <li><strong>Stackup:</strong> Standard JLCPCB <code>JLC04161H-7628</code> (1.60 mm FR4, ENIG finish): <code>L1</code> Top (RF GCPW, shield, HMI), <code>L2</code> continuous solid GND reference plane, <code>L3</code> split power planes, <code>L4</code> Bottom (STM32G431, 400 kHz buck, LDOs, SWD).</li>
+      <li><strong>50-ohm GCPW geometry:</strong> 0.29 mm trace width with 0.20 mm coplanar ground gaps on <code>L1</code> over 0.2104 mm 7628 prepreg, stitched along both sides with 0.30 mm drill / 0.60 mm pad GND vias at &lt;= 1.50 mm pitch.</li>
+      <li><strong>RF shield can (<code>SH1</code>):</strong> 32.0 x 15.0 x 3.5 mm rectangular perimeter (<code>X = 3..35 mm, Y = 28..43 mm</code>) using 8x Harwin <code>S1711-46R</code> clips and a folded nickel-silver shield lid, keeping clear of <code>BZ1</code> and <code>D1..D8</code>.</li>
+      <li><strong>Star analog return:</strong> Partition <code>AD8318</code>, <code>OPA376</code>, <code>TPS7A2033</code>, <code>REF3030</code>, and STM32 <code>VSSA</code> onto a quiet <code>L2</code> analog sub-region bridged to main GND directly beneath the LDO return pins.</li>
+    </ul>
+
+    <h2 id="power">Automotive Power &amp; STM32G431 Pinout</h2>
+
+    <h3>12V / 24V vehicle power tree</h3>
+    <ul>
+      <li><strong>Load dump &amp; reverse polarity:</strong> <code>J3</code> enters through <code>F1</code> (1.5 A / 33 V PPTC) into <code>D11</code> (Littelfuse <code>SMDJ26A</code>, 3000 W TVS clamping ISO 7637-2 Pulse 5b below 42.1 V) and <code>Q4</code> (<code>IPD50P04P4L-11</code> -40 V AEC-Q101 P-FET + <code>D12</code> 12 V gate Zener).</li>
+      <li><strong>Buck &amp; USB-C OR-ing:</strong> <code>U9</code> (<code>LMR36520</code>, 4.2-65 V input) runs at a fixed 400 kHz to output +5.10 V, OR-ed with USB-C <code>+5V_USB</code> (mandatory 5.1 kOhm <code>CC1/CC2</code> pull-downs + <code>USBLC6-2SC6</code> ESD) through <code>U10</code> (<code>LM66200</code>) into <code>+5.0V_SYS</code>. Peak draw is ~246 mA at 13.8 V (585.5 mA max on <code>+5.0V_SYS</code>).</li>
+      <li><strong>Regulated analog rails:</strong> <code>AD8318</code> requires 4.5-5.5 V (~68 mA) and runs from Pi-filtered <code>+5.0V_RF</code> off <code>+5.0V_SYS</code> (<code>FB1</code>). <code>TPS7A2033</code> supplies <code>+3.3V_ANA</code> (7 uVrms) to LNAs, <code>CC1120</code>, and <code>VDDA</code>; <code>TPS73633</code> supplies <code>+3.3V_DIG</code>; <code>REF3030</code> gives 3.000 V <code>VREF+</code>.</li>
+    </ul>
+
+    <h3>STM32G431CBT6 (LQFP-48) pin map</h3>
+    <p>Clocked by a 24.000 MHz crystal (+/-10 ppm) on <code>PF0/PF1</code> for 170 MHz SYSCLK and 48 MHz USB FS. Physical pin numbers 1-48 in <code>rf_alert_device.kicad_sch</code> match ST datasheet DS12589.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Pin</th><th>Signal</th><th>Peripheral / AF</th><th>Function</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>PA0</code></td><td><code>RF_ENV_LOG</code></td><td><code>ADC1_IN1</code></td><td>Buffered <code>AD8318 VOUT</code>, sampled at 20.000 kHz via <code>TIM2_TRGO -&gt; DMA1_Ch1</code></td></tr>
+          <tr><td><code>PA1</code></td><td><code>RF_ENV_TEMP</code></td><td><code>ADC2_IN2</code></td><td><code>AD8318 TEMP</code> (~2 mV/degC)</td></tr>
+          <tr><td><code>PA2</code></td><td><code>VIN_12V_SENSE</code></td><td><code>ADC1_IN3</code></td><td>11:1 divider (100k/10k) + 3.3 V Zener clamp (0-33 V -&gt; 0-3.0 V)</td></tr>
+          <tr><td><code>PA4..PA7</code></td><td><code>CC1120_SPI1</code></td><td><code>SPI1</code> + Soft NSS</td><td>Optional RX-only RSSI channel scanner (<code>PB0</code> EXTI0, <code>PB1</code> RESET_N)</td></tr>
+          <tr><td><code>PB2 / PB10</code></td><td><code>RF_LNA_EN / RF_DET_EN</code></td><td><code>GPIO</code></td><td>Bias switch for <code>LNA1+LNA2</code> and <code>AD8318 ENBL</code> (10k pull-downs)</td></tr>
+          <tr><td><code>PA8</code></td><td><code>LED_BAR_DIN</code></td><td><code>TIM1_CH1 + DMA1_Ch2</code></td><td>800 kHz NZR to 8x <code>SK6812-MINI</code> via <code>74AHCT1G125</code> 3.3V-&gt;5V buffer</td></tr>
+          <tr><td><code>PB14</code></td><td><code>BUZZER_PWM</code></td><td><code>TIM15_CH1</code></td><td>2.7 kHz PWM to <code>2N7002</code> low-side piezo driver (1 kOhm damping across <code>BZ1</code>)</td></tr>
+          <tr><td><code>PB6 / PB7</code></td><td><code>OLED_SCL / SDA</code></td><td><code>I2C1</code> (400 kHz)</td><td>0.96" SSD1306 OLED. <strong>Must set <code>PWR_CR3_UCPD1_DBDIS</code> at boot</strong> to clear <code>PB6</code> pull-down</td></tr>
+          <tr><td><code>PC13</code></td><td><code>BTN_MUTE_SENS</code></td><td><code>EXTI13</code></td><td>Active-low <code>SW1</code> (&lt; 1.0 s mute, &gt;= 1.5 s cycle HIGHWAY / URBAN / LOW)</td></tr>
+          <tr><td><code>PA11..PA14</code></td><td><code>USB / SWD</code></td><td><code>USB FS / SWD</code></td><td><code>PA11/12</code> USB-C CDC/DFU; <code>PA13/14</code> SWDIO/SWCLK on <code>J4</code>; <code>PA9/10</code> USART1</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="dsp">TDMA Envelope DSP &amp; Firmware</h2>
+    <p>Both <code>sim/dsp_classifier.py</code> and <code>firmware/tdma_dsp.c</code> execute the same 20.000 kHz pipeline (512-sample / 25.6 ms hops over a 2048-sample / 102.4 ms buffer, taking 12,344 bytes of static SRAM):</p>
+    <ol>
+      <li>Convert 12-bit ADC counts to input-referred dBm using the negative <code>AD8318</code> slope (-24.5 mV/dB, -33.44 counts/dB at 3.000 V <code>VREF+</code>).</li>
+      <li>Run a 64-sample (3.2 ms) O(N) morphological opening filter (sliding min then sliding max) to strip sub-3 ms ignition and alternator spikes without smearing 14.17 ms TETRA slots.</li>
+      <li>Track the background noise floor <code>NF_est</code> with asymmetric attack/decay (fast drop 0.30, slow upward drift 0.025).</li>
+      <li>Run Hann-windowed Goertzel bins at 17.647 Hz (frame rate), 35.294 Hz, and 70.588 Hz (slot rate) and verify valid slot widths (11.5-17.0 ms, 24.0-33.0 ms, 37.0-46.0 ms, or 70.6 Hz guard dips on 4-slot uplinks) while rejecting flat CW towers.</li>
+      <li>Drive the hysteresis alert state machine (<code>IDLE</code> dim green on D1, <code>LOW</code> 1-3 amber, <code>MEDIUM</code> 4-6 orange-red, <code>HIGH</code> 7-8 pulsing red) and 10 Hz read-only USB CDC telemetry (<code>$ENV,...</code>).</li>
+    </ol>
+
+    <figure>
+      <img src="images/tdma_envelope_sim.png" alt="Simulated AD8318 envelope before and after 3.2 ms opening filter">
+      <figcaption>Output from <code>sim/rf_signal_model.py</code> + <code>dsp_classifier.py</code>: 0.5 ms ignition spikes removed, 14.17 ms TETRA bursts intact.</figcaption>
+    </figure>
+
+    <h2 id="tools">Tools, Parts &amp; Soldering Requirements</h2>
+
+    <div class="notice alert">
+      <div class="notice-head">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="8" cy="8" r="6"/>
+          <path d="M8 5v3.5"/>
+          <circle cx="8" cy="11.2" r="0.6" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>Fine-pitch SMD soldering or factory PCBA is required</span>
+      </div>
+      This is not a breadboard or through-hole kit. The PCB uses <code>0402</code> RF passives, <code>SOT-343</code> LNAs, a 4x4 mm <code>LFCSP-16</code> exposed-pad <code>AD8318</code>, an <code>HSOIC-8</code> exposed-pad buck, and a 0.5 mm-pitch <code>LQFP-48</code> STM32.
+    </div>
+
+    <h3>Assembly options</h3>
+    <ul>
+      <li><strong>Factory SMT assembly (recommended):</strong> Have JLCPCB (or another PCBA house) populate the SMD parts on <code>L4</code> and <code>L1</code> (<code>U1..U13</code>, <code>D1..D13</code>, passives, <code>USB-C</code>, <code>SW1</code>). You only hand-solder 4 items on your bench: <code>J1</code> SMA edge-launch, <code>BZ1</code> piezo, <code>DISP1</code> 4-pin OLED header, and the <code>SH1</code> shield lid (plus <code>J3</code> Molex if not populated).</li>
+      <li><strong>Full DIY SMD assembly:</strong> Temperature-controlled hot-air station or reflow hotplate, leaded (Sn63/Pb37) or SAC305 solder paste + stainless stencil, fine ESD tweezers, stereo microscope or 10x loupe, tacky no-clean flux, solder wick, and a soldering iron with both a 0.4-0.8 mm fine tip and a 2.4 mm chisel tip for the SMA ground tabs.</li>
+    </ul>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Category</th><th>Required tools &amp; consumables</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Host sim &amp; tests</td><td><code>python3</code> (3.9+, stdlib only), <code>gcc</code>, <code>make</code></td></tr>
+          <tr><td>PCB &amp; MCU bring-up</td><td>KiCad 8 or 9; <code>arm-none-eabi-gcc</code> + STM32CubeG4 HAL; ST-Link V2/V3 (or USB-C cable for ROM DFU)</td></tr>
+          <tr><td>3D printing &amp; inserts</td><td>FDM 3D printer (0.4 mm nozzle) + <strong>ASA, ABS, or annealed PETG-HT</strong> (no PLA), soldering iron with M2.5 heat-set tip</td></tr>
+          <tr><td>Mechanical hardware</td><td>4x M2.5 x 4.0 mm brass heat-set inserts, 4x M2.5 x 12 mm SHCS screws, 2.0 mm hex key, 3M VHB 5952 pad (50 x 44 mm)</td></tr>
+          <tr><td>Bench bring-up</td><td>Current-limited 12 V bench PSU, multimeter, 380-400 MHz SMA whip antenna (plus 50-ohm load / RF generator if available)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="build">Step-by-Step Build &amp; Bring-Up</h2>
+
+    <h3>1. Verify the software &amp; link budget locally</h3>
+    <pre><code>git clone https://github.com/bomberrie/rf-alert-device.git
+cd rf-alert-device
+
+python3 hardware/RF_LINK_BUDGET.py
+python3 -m unittest discover -s sim -v
+make -C firmware clean test</code></pre>
+
+    <h3>2. Finish KiCad layout &amp; order 4-layer PCBs</h3>
+    <ol>
+      <li>Open <code>hardware/kicad/rf_alert_device.kicad_sch</code> in KiCad 8/9, draw wire connections between pins and labels, and run ERC. Confirm distributor stock and 6-pin padout for <code>Anatech AM382S838</code> (or drop in a stocked 382.5 MHz 5 MHz-BW TETRA SAW) before ordering.</li>
+      <li>Open <code>hardware/kicad/floorplan_wip/rf_alert_device.kicad_pcb</code>, run <strong>Tools -&gt; Update PCB from Schematic</strong>, place remaining passives from <code>hardware/BOM.csv</code>, pull the <code>F.Cu</code> GND zone back from <code>BZ1</code>'s courtyard, route <code>L1/L3/L4</code> keeping <code>X &lt; 36 mm, Y &gt; 27 mm</code> clear of digital/buck traces, and pass zero-error DRC.</li>
+      <li>Order 4-layer 1.6 mm ENIG (<code>JLC04161H-7628</code> stackup). For hot summer cabin temperatures, consider upgrading to <code>STM32G431CBT3</code> (-40..+125 degC), <code>LMR36520AQDDARQ1</code>, and <code>TPSMD26A</code>.</li>
+    </ol>
+
+    <h3>3. Solder &amp; assemble the board</h3>
+    <ol>
+      <li><strong>Reflow SMD components first:</strong> Populate <code>L4</code> (MCU, buck, LDOs, USB-C) and <code>L1</code> (RF chain, <code>D1..D8</code>, <code>SW1</code>, Harwin <code>S1711-46R</code> shield clips). Use minimal paste on the exposed ground paddles under <code>AD8318</code>, <code>LMR36520</code>, and <code>CC1120</code> so packages sit flat, and inspect the 0.5 mm <code>LQFP-48</code> pins under magnification for solder bridges.</li>
+      <li><strong>Hand-solder THT &amp; edge connectors:</strong> Solder <code>J1</code> SMA flush to the left board edge using a 2.4 mm chisel tip and flux for the four ground legs, keeping the center-pin fillet small along the 50-ohm GCPW trace. Solder <code>J3</code> Molex, <code>BZ1</code> piezo, and the 4-pin <code>DISP1</code> OLED module (keep OLED glass top at +5.5 +/- 0.5 mm above PCB so it seats inside the top-shell bezel).</li>
+      <li><strong>Hold off on the shield lid:</strong> Leave the <code>SH1</code> metal shield lid off until Step 4 bench checks pass. Clean all flux residue around the RF chain and <code>OPA376</code> with isopropyl alcohol (IPA) and let dry completely.</li>
+    </ol>
+
+    <h3>4. Bench smoke test &amp; firmware flash</h3>
+    <ol>
+      <li><strong>Cold continuity check:</strong> Unpowered, check resistance to <code>GND</code> on <code>+12V_IN</code>, <code>+5.0V_SYS</code>, <code>+3.3V_DIG</code>, <code>+3.3V_ANA</code>, and <code>+3.0V_VREF</code> to rule out shorts.</li>
+      <li><strong>USB-C power check:</strong> Plug into a 5 V / 500 mA current-limited USB-C source. Verify <code>+5.0V_SYS</code> (~5.0 V), <code>+3.3V_DIG</code> (3.30 V), <code>+3.3V_ANA</code> (3.30 V), <code>+3.0V_VREF</code> (3.000 V), and <code>+5.0V_RF</code> (~5.0 V).</li>
+      <li><strong>12 V automotive rail check:</strong> Feed 13.8 V (0.5 A limit) into <code>J3</code> (Pin 1 = +12V, Pin 2 = GND). Verify <code>LMR36520</code> outputs +5.10 V and <code>LM66200</code> blocks back-feeding to USB VBUS.</li>
+      <li><strong>Firmware bring-up:</strong> Fill in the STM32CubeG4 HAL/LL hooks in <code>firmware/main.c</code> (keeping <code>PWR-&gt;CR3 |= PWR_CR3_UCPD1_DBDIS</code> before <code>I2C1</code> init on <code>PB6</code>), compile with <code>arm-none-eabi-gcc</code>, and flash via <code>J4</code> SWD (or <code>BOOT0</code> USB DFU). Confirm <code>D1</code> shows dim green idle, OLED renders, <code>SW1</code> toggles mute/mode, and USB CDC prints 10 Hz <code>$ENV,...</code> lines.</li>
+      <li><strong>RF &amp; detector sanity check:</strong> With a 50-ohm load on <code>J1</code>, <code>PA0</code> should sit near ~2.25 V. With a pulsed 382.5 MHz test signal (14.17 ms pulse at 17.65 Hz, -90 to -40 dBm), confirm <code>PA0</code> drops at -24.5 mV/dB and the LED bar steps cleanly from 1 to 8. Snap the <code>SH1</code> shield lid onto the Harwin clips.</li>
+    </ol>
+
+    <h2 id="enclosure">3D Printing, Case Assembly &amp; Vehicle Install</h2>
+
+    <div class="figure-pair">
+      <figure>
+        <img src="images/cad_exploded.png" alt="Exploded mechanical stackup showing button cap, top shell, PCB mockup, bottom shell, and visor/dash mount">
+        <figcaption>Exploded stackup: button cap, top shell, 85 x 55 mm PCB, bottom shell with M2.5 standoffs, and 15 deg dovetail mount.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/cad_mount_detail.png" alt="Underside view of bottom shell dovetail channel, M2.5 counterbores, and visor/dash mount">
+        <figcaption>Underside view: M2.5 screw counterbores, self-supporting 45 deg dovetail channel, and twin sun-visor spring clips.</figcaption>
+      </figure>
+    </div>
+
+    <figure>
+      <img src="images/cad_dimensions_drawing.png" alt="Mechanical envelope and coordinate blueprint in millimeters">
+      <figcaption>Dimensioned mechanical drawing: PCB mounting holes, HMI coordinates, 23.5 mm Z-stackup, and right-wall port cutouts.</figcaption>
+    </figure>
+
+    <p>Watertight STLs are in <code>cad/stl/</code> (and attached to GitHub Releases). To re-export from <code>cad/enclosure.scad</code>:</p>
+    <pre><code>openscad -D 'render_part="bottom"' -o cad/stl/bottom_shell.stl cad/enclosure.scad
+openscad -D 'render_part="top"'    -o cad/stl/top_shell.stl cad/enclosure.scad
+openscad -D 'render_part="mount"'  -o cad/stl/visor_dash_mount.stl cad/enclosure.scad
+openscad -D 'render_part="button"' -o cad/stl/button_cap.stl cad/enclosure.scad</code></pre>
+
+    <p><strong>Material warning:</strong> Print in <strong>ASA</strong>, <strong>ABS</strong>, or <strong>annealed PETG-HT</strong> (85-105 degC HDT). Do not use PLA (warps at 55-60 degC on a summer UK dashboard), and keep carbon-fiber filaments away from the left SMA port. All 4 parts print support-free:</p>
+    <ul>
+      <li><code>bottom_shell.stl</code>: bottom face down, 0.20 mm layers, 4 perimeters, 25% gyroid infill.</li>
+      <li><code>top_shell.stl</code>: top bezel down, 0.16-0.20 mm layers, 4 perimeters.</li>
+      <li><code>visor_dash_mount.stl</code>: <strong>rotate 90 deg onto its side edge</strong> so layer lines run along the visor clip flex axis; 100% infill / 5 perimeters.</li>
+      <li><code>button_cap.stl</code>: flange down, 0.12-0.16 mm layers, 100% infill.</li>
+    </ul>
+
+    <h3>Case assembly &amp; vehicle mounting</h3>
+    <ol>
+      <li>Press 4x M2.5 x 4.0 mm brass heat-set inserts into the <code>top_shell</code> boss bores at 240-260 degC, keeping inserts flush or 0.2 mm recessed so brass cannot bridge adjacent PCB traces outside the 5.50 mm GND pads.</li>
+      <li>Drop <code>button_cap.stl</code> into the top-shell bore (plus an optional 58 x 6 mm frosted acrylic strip in the LED slot), seat the PCB on the 4 bottom standoffs with the SMA barrel in the left U-notch, and fasten from below with 4x M2.5 x 12 mm screws.</li>
+      <li>Slide <code>visor_dash_mount.stl</code> onto the bottom dovetail rail. Mount on the dashboard (clean with IPA, bond with <code>3M VHB 5952</code>) or clip to the sun visor, keeping clear of the swept windscreen area (UK MOT Zone A allows max 10 mm obstructions directly in front of the driver).</li>
+      <li>Wire <code>J3</code> Pin 1 (<code>+12V_IN</code>) to an ignition-switched accessory fuse tap (2 A inline fuse) and Pin 2 (<code>GND</code>) to chassis ground. Fit a 380-400 MHz SMA whip antenna routed clear of metal A-pillars.</li>
+    </ol>
+
+    <h2 id="todo">Known Pre-Fab TODOs</h2>
+    <ul>
+      <li>Draw schematic wires in <code>hardware/kicad/rf_alert_device.kicad_sch</code>, import netlist into <code>hardware/kicad/floorplan_wip/rf_alert_device.kicad_pcb</code>, place passives, nudge the <code>F.Cu</code> GND zone clear of <code>BZ1</code>, and pass DRC.</li>
+      <li>Confirm distributor stock and 6-pin footprint rotation for <code>Anatech AM382S838</code> (or substitute a stocked 382.5 MHz 5 MHz-BW SAW).</li>
+      <li>Populate STM32CubeG4 HAL/LL peripheral bodies in <code>firmware/main.c</code> and reconcile the 0.8 dB gain constant offset (<code>+30.90 dB</code> link budget vs <code>+31.7 dB</code> firmware constant) after VNA bench measurement.</li>
+    </ul>
+
+    <footer>
+      MIT License. Passive RF presence/envelope experimentation only. Listening to or decoding non-public radio transmissions is an offence under section 48 of the UK Wireless Telegraphy Act 2006; ensure any vehicle setup complies with UK Construction and Use windscreen rules and UN ECE R10 / UKCA EMC requirements. See <a href="https://github.com/bomberrie/rf-alert-device/blob/main/TODO.md">TODO.md</a> and <a href="https://github.com/bomberrie/rf-alert-device/blob/main/hardware/BOM.csv">BOM.csv</a>.
+    </footer>
+  </article>
+</div>
+
+</body>
+</html>
